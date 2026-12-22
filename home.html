@@ -1,174 +1,217 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>78官网</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: "Microsoft YaHei", sans-serif;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DL官网</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #000; color: #e8e8e8;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    padding: 24px 18px; min-height: 100vh; overflow: hidden;
+  }
 
-        body {
-            background-color: #000;
-            background-image: 
-                linear-gradient(rgba(212, 175, 55, 0.06) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(212, 175, 55, 0.06) 1px, transparent 1px);
-            background-size: 35px 35px;
-            min-height: 100vh;
-            padding: 50px 20px;
-        }
+  .stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  .star {
+    position: absolute; border-radius: 50%;
+    background: #e8c36a; opacity: .3;
+    animation:
+      floatUp var(--dur, 4s) ease-in-out infinite,
+      twinkle 2.6s ease-in-out infinite;
+    animation-delay: var(--delay, 0s), var(--delay, 0s);
+  }
+  @keyframes twinkle { 0%,100%{opacity:.2} 50%{opacity:.8} }
+  @keyframes floatUp {
+    0%   { transform: translate(0, 40px); }
+    50%  { transform: translate(8px, 0); }
+    100% { transform: translate(-8px, -40px); }
+  }
 
-        .container {
-            max-width: 620px;
-            margin: 0 auto;
-        }
+  .wrap { position: relative; width: 100%; max-width: 420px; }
 
-        .main-title {
-            color: #d4af37;
-            text-align: center;
-            font-size: 32px;
-            margin-bottom: 35px;
-            text-shadow: 0 0 15px #d4af37, 0 0 30px #d4af3760;
-            letter-spacing: 3px;
-        }
+  .card {
+    position: relative; z-index: 1; width: 100%;
+    background: linear-gradient(180deg, #1a1815, #100f0d);
+    border: 1px solid rgba(217,178,90,.22);
+    border-radius: 26px; padding: 36px 26px 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.7);
+    overflow: hidden;
+  }
 
-        .notice-box {
-            background-color: #0a0a0a;
-            border: 1px solid #d4af3740;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 35px;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.25);
-        }
+  .top-line {
+    position: absolute; top: -3px; left: 0; right: 0;
+    height: 4px; display: flex; justify-content: center;
+    pointer-events: none; z-index: 2;
+  }
+  .top-line::before {
+    content: ""; width: 40%; height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, transparent, #e8c36a, transparent);
+    animation: pushBreath 2.8s ease-in-out infinite;
+  }
+  .top-line::after {
+    content: ""; position: absolute; top: 0; left: 50%;
+    width: 8px; height: 4px; border-radius: 99px; background: #ffe9a8;
+    transform: translateX(-50%);
+    animation: coreBreath 2.8s ease-in-out infinite;
+  }
+  @keyframes pushBreath {
+    0%   { width: 22%; opacity: .5; filter: blur(.5px); }
+    50%  { width: 92%; opacity: 1;  filter: blur(1px); box-shadow: 0 0 16px rgba(232,195,106,.9); }
+    100% { width: 22%; opacity: .5; filter: blur(.5px); }
+  }
+  @keyframes coreBreath {
+    0%   { opacity: .55; width: 6px; }
+    50%  { opacity: 1;   width: 10px; box-shadow: 0 0 12px #ffe9a8; }
+    100% { opacity: .55; width: 6px; }
+  }
 
-        .notice-title {
-            color: #d4af37;
-            font-size: 18px;
-            margin-bottom: 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
+  .avatar-wrap {
+    width: 140px; height: 140px; margin: 0 auto 24px;
+    border-radius: 50%; border: 3px solid #c9a24a;
+    background: #0d0d0c; overflow: hidden;
+    animation: avatarShine 2.8s ease-in-out infinite;
+  }
+  @keyframes avatarShine {
+    0%,100% {
+      border-color: rgba(201,162,74,.6);
+      box-shadow: 0 0 8px rgba(201,162,74,.25);
+    }
+    50% {
+      border-color: rgba(240,210,130,1);
+      box-shadow: 0 0 26px rgba(232,195,106,.7);
+    }
+  }
+  .avatar-wrap img {
+    width: 100%; height: 100%; object-fit: cover;
+    border-radius: 50%; display: block; transform: scale(1.05);
+  }
 
-        .notice-text {
-            color: #c2c2c2;
-            font-size: 14px;
-            line-height: 1.8;
-        }
+  .title {
+    text-align: center; font-size: 34px; font-weight: 800; letter-spacing: 3px;
+    background: linear-gradient(180deg, #ffe9a8, #d9a93f);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    text-shadow: 0 0 26px rgba(230,190,90,.3); margin-bottom: 12px;
+  }
+  .subtitle { text-align: center; color: #b6b0a0; font-size: 18px; margin-bottom: 30px; }
 
-        .button-group {
-            display: flex;
-            flex-direction: column;
-            gap: 18px;
-            margin-bottom: 60px;
-        }
+  .btn-list { display: flex; flex-direction: column; gap: 18px; margin-bottom: 26px; }
+  .btn {
+    position: relative;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; padding: 18px; border-radius: 16px;
+    background: rgba(35,32,26,.85);
+    border: 1.5px solid rgba(201,162,74,.55);
+    color: #e8c36a; font-size: 20px; font-weight: 600; letter-spacing: 1px;
+    text-decoration: none; overflow: hidden;
+    animation: borderShine 2.8s ease-in-out infinite;
+  }
+  .btn::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(232,195,106,0), rgba(232,195,106,.3), rgba(232,195,106,0));
+    transform: translateX(-100%);
+    animation: fillSweep 2.8s ease-in-out infinite; pointer-events: none;
+  }
+  @keyframes borderShine {
+    0%,100% { border-color: rgba(201,162,74,.45); box-shadow: 0 0 4px rgba(201,162,74,.15); }
+    50%     { border-color: rgba(240,210,130,1); box-shadow: 0 0 16px rgba(232,195,106,.55); }
+  }
+  @keyframes fillSweep {
+    0%   { transform: translateX(-100%); }
+    45%  { transform: translateX(0); }
+    70%  { transform: translateX(100%); }
+    100% { transform: translateX(100%); }
+  }
+  .btn .icon {
+    width: 26px; height: 26px; flex: 0 0 26px;
+    position: relative; z-index: 1;
+    display: inline-flex; align-items: center; justify-content: center;
+    align-self: center;
+    animation: arrowMove 1.6s ease-in-out infinite;
+  }
+  @keyframes arrowMove {
+    0%, 100% { transform: translateX(0); }
+    50%      { transform: translateX(7px); }
+  }
+  .btn .icon-img {
+    width: 22px; height: 22px; border-radius: 6px;
+    object-fit: cover; position: relative; z-index: 1;
+  }
+  .btn span:not(.icon) { position: relative; z-index: 1; }
 
-        .btn {
-            padding: 16px;
-            border: none;
-            border-radius: 10px;
-            color: #fff;
-            font-size: 16px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 0 12px rgba(212, 175, 55, 0.3);
-            position: relative;
-            overflow: hidden;
-        }
+  .footer {
+    border-top: 1px solid rgba(201,162,74,.18);
+    padding-top: 18px; text-align: center; color: #8a8a8a; font-size: 14px;
+  }
+  .footer .gold { color: #d9a93f; font-weight: 600; }
 
-        /* 按钮悬停发光效果 */
-        .btn::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 50%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transition: left 0.6s ease;
-        }
-
-        .btn:hover::after {
-            left: 150%;
-        }
-
-        .btn1 {
-            background: linear-gradient(90deg, #b8860b, #d4af37);
-        }
-
-        .btn2 {
-            background: linear-gradient(90deg, #d4af37, #b8860b);
-        }
-
-        .btn3 {
-            background: #c29b30;
-        }
-
-        .btn4 {
-            background: #947220;
-        }
-
-        .btn:hover {
-            transform: scale(1.02);
-            box-shadow: 0 0 22px rgba(212, 175, 55, 0.5);
-        }
-
-        .footer-text {
-            color: #d4af37;
-            font-size: 16px;
-            text-align: center;
-            letter-spacing: 2px;
-            text-shadow: 0 0 8px #d4af37;
-        }
-    </style>
+  @media (max-width: 380px) {
+    .title { font-size: 28px; }
+    .btn { font-size: 17px; padding: 16px; }
+  }
+</style>
 </head>
 <body>
-    <div class="container">
-        <h1 class="main-title">78官网</h1>
 
-        <div class="notice-box">
-            <div class="notice-title">
-                <span>🗡</span> 78官网公告
-            </div>
-            <div class="notice-text">
-                ☆78全项目公告声明☆<br>
-                本系列作品仅供学习研究，使用者的任何行为与应用无关，请在24小时内删除本应用[下载代表同意本协议]<br>
-                若有侵权违法行为，请联系我方删除内容<br>
-                本卡网均为自愿捐赠<br>
-                无root玩家请勿下单，下单默认同意<br>
-                不支持米八下单默认同意<br>
-                有事联系客服 恶意投诉拉黑删卡处理
-            </div>
-        </div>
+<div class="stars" id="stars"></div>
 
-        <div class="button-group">
-            <button class="btn btn1">💳 免手续费卡网一</button>
-            <button class="btn btn2">💳 免手续费卡网二</button>
-            <button class="btn btn3">👥 加入QQ群</button>
-            <button class="btn btn4">↗ 加入TG频道</button>
-        </div>
+<div class="wrap">
+  <div class="top-line"></div>
 
-        <div class="footer-text">78官网</div>
+  <div class="card">
+    <div class="avatar-wrap">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UvNCbbj48oGTSbxp49OcWgX7nQe" alt="头像">
     </div>
 
-    <script>
-        // 按钮跳转功能，你可以根据需要修改链接
-        document.querySelector('.btn1').addEventListener('click', function() {
-            window.location.href = "https://918.oioix.cn/links/406ECC83";
-        });
-        document.querySelector('.btn2').addEventListener('click', function() {
-            window.location.href = "https://你的卡网地址2.com";
-        });
-        document.querySelector('.btn3').addEventListener('click', function() {
-            alert("QQ群号：xxxxxx");
-        });
-        document.querySelector('.btn4').addEventListener('click', function() {
-            window.location.href = "https://t.me/你的频道";
-        });
-    </script>
+    <h1 class="title">七八的小店</h1>
+    <p class="subtitle">欢迎来到 78 的小店</p>
+
+    <div class="btn-list">
+      <a class="btn" href="https://ysfk.melognb.com/shop/78NB/9xcn0v">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#e8c36a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 5l6 7-6 7M13 5l6 7-6 7"/>
+        </svg>
+        <span>赞助卡网地址</span>
+      </a>
+      <a class="btn" href="https://qun.qq.com/universal-share/share?ac=1&authKey=M3QuozHU3qAHGHmVJebiOvingSOCJWJQb04G46k%2BXKKA5mw1NfiwnOUzCn%2B%2F53nd&busi_data=eyJncm91cENvZGUiOiIxMTM4Nzg3OTY0IiwidG9rZW4iOiJmaVJ1TW52MjVZVGJuZkQwWFVKd2NzSEI3eWc0NWJyYVIzZW9SdFB4eVZlZ3JLbCtSTTl5bDNKRzRMSlcvZGY4IiwidWluIjoiMzgzMjU5NTA1NCJ9&data=tAyyDyBFJ-nv_iPI-FRgh4eociFlCSlyUUuTsuucd2MykBDKk4ryLVbVyjRl2LA1eo6ubTM0AWeABr0Hpjdlrg&svctype=4&tempid=h5_group_info">
+        <img class="icon-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ApoQbHGxaoUFSXxghVQcabQLnrh" alt="QQ">
+        <span>加入官方QQ群</span>
+      </a>
+      <a class="btn" href="https://t.me/DLNB67">
+        <img class="icon-img" src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/H0ehbrbr4omFUbxRWF0caB6Bnsc" alt="频道">
+        <span>加入官方频道</span>
+      </a>
+    </div>
+
+    <div class="footer">
+      本站由 <span class="gold">ChatGPT</span> 自主搭建
+    </div>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var box = document.getElementById('stars');
+    for (var i = 0; i < 60; i++) {
+      var s = document.createElement('div');
+      s.className = 'star';
+      var size = Math.random() * 3 + 2;
+      var dur = (2.5 + Math.random() * 2.5).toFixed(2);
+      var delay = (Math.random() * 4).toFixed(2);
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      s.style.left = Math.random() * 100 + '%';
+      s.style.top = Math.random() * 100 + '%';
+      s.style.setProperty('--dur', dur + 's');
+      s.style.setProperty('--delay', delay + 's');
+      box.appendChild(s);
+    }
+  })();
+</script>
+<script type="text/javascript" id="myhk" src="https://myhkw.cn/api/player/179369960431" key="179369960431" m="1"></script>
+</body>
 </body>
 </html>
